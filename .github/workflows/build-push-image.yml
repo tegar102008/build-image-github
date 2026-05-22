@@ -4,6 +4,9 @@ on: [push]
 jobs:
   build-push-image:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - name: Check out repository code
         uses: actions/checkout@v4
@@ -21,7 +24,7 @@ jobs:
         run: echo ${{ secrets.TOKEN_GITHUB}} | docker login ghcr.io -u tegar102008 --password-stdin
 
       - name: Tag image
-        run: docker tag imageku ghcr.io/username_tegar102008/imageku:latest
+        run: docker tag imageku ghcr.io/tegar102008/imageku:latest
 
       - name: Push Image
         run: docker push ghcr.io/tegar102008/imageku:latest
