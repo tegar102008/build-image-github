@@ -20,8 +20,7 @@ jobs:
       - name: Cek isi image
         run: docker history imageku:latest
 
-      - name: Login to GitHub Registry
-        run: echo ${{ secrets.TOKEN_GITHUB}} | docker login ghcr.io -u tegar102008 --password-stdin
+      - name: echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
       - name: Tag image
         run: docker tag imageku ghcr.io/tegar102008/imageku:latest
